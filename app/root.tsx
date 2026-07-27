@@ -6,6 +6,15 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { 
+  ThemeProvider, 
+  createTheme, 
+  CssBaseline, 
+  Container, 
+  Box, 
+  Typography,
+  Link,
+} from "@mui/material";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -41,8 +50,49 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// builds theme object – to customise typography, colours, dark mode, etc.
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#1565c0",
+    },
+    mode: "light",
+  },
+});
+// can the hex be replaced with a variable?
+// const primaryColor = "#1565c0";
+
+// CssBaseline provides a base CSS reset and global styles (like normalize.css)
 export default function App() {
-  return <Outlet />;
+  const year = new Date().getFullYear();
+
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Container maxWidth="md" sx={{ pt: 4 }}>
+				<Typography variant="h5" component="h1" sx={{ mb: 2 }}>
+					Job Applications Tracker
+				</Typography>
+			</Container>
+
+      <Outlet />
+
+      <Box component="footer" sx={{ py: 3, textAlign: "center" }}>
+				<Typography variant="caption" color="text.secondary">
+					&copy; {year} <Link href="https://shydeveloper.com/" target="_blank" rel="noopener noreferrer" sx={{ pr: 0.5 }}>ShyDeveloper</Link> 
+          <img
+            src="/shydeveloper.svg"
+            alt="ShyDeveloper"
+            width={20}
+            height={20}
+            style={{ display: "inline-block", verticalAlign: "middle" }}
+          /> 
+          <span style={{ paddingLeft: "2px" }}> — built with React Router 7, TypeScript, MUI, and better-sqlite3. Tested with Playwright.</span>
+          
+				</Typography>
+			</Box>
+    </ThemeProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
