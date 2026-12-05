@@ -74,6 +74,7 @@ re-validated inside the `action` itself.
 ## Running it locally
 
 ```bash
+nvm use
 npm install
 npm run dev
 ```
